@@ -2,11 +2,16 @@
 
 **Products**
 
-* GET /home (view all products available)
-* GET /home/:productId (view product details)
-* POST /home (add products)
-* PUT /home/:productId (edit products)
-* DELETE /home/:productId (delete products)
+To view all products available
+* GET /home 
+To view product details
+* GET /home/:productId 
+To add products
+* POST /home 
+To edit products
+* PUT /home/:productId 
+To delete products
+* DELETE /home/:productId 
 
 **Reviews/comments**
 
