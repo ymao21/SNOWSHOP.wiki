@@ -2,15 +2,10 @@
 
 **Products**
 
-To view all products available
 * GET /home 
-To view product details
 * GET /home/:productId 
-To add products
 * POST /home 
-To edit products
 * PUT /home/:productId 
-To delete products
 * DELETE /home/:productId 
 
 **Reviews/comments**
@@ -32,7 +27,7 @@ To delete products
 * GET /home?type=type/color=color/category=category
 
 Images
-* Same as reviews/comments since it will be displayed on the same page
+* Same as reviews/comments since they will be displayed on the same page
 
 ### API Routes Details
 
@@ -167,7 +162,7 @@ information.
 
     ```json
     {
-      "message": "Validation error" ,
+      "message": "Validation error",
       "errors": {
         "credential": "Email or username is required",
         "password": "Password is required"
@@ -323,7 +318,7 @@ user's information.
 
     ```json
     {
-      "message": "Validation error" ,
+      "message": "Validation error",
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
@@ -446,7 +441,7 @@ Creates and returns a new product.
 Updates and returns an existing product.
 
 * Require Authentication: true
-* Require proper authorization: product must belong to the current user
+* Require proper authorization: the product must belong to the current user
 * Request
   * Method: put
   * URL: /home/:productId
@@ -456,7 +451,7 @@ Updates and returns an existing product.
 
     ```json
     {
-      "name": "Women's Burton Yeasayer Flat Top Snowboard" ,
+      "name": "Women's Burton Yeasayer Flat Top Snowboard",
       "price": 499.95,
       "type": "snowboard",
       "color": "pink",
@@ -508,7 +503,7 @@ Updates and returns an existing product.
 Deletes an existing product.
 
 * Require Authentication: true
-* Require proper authorization: product must belong to the current user
+* Require proper authorization: the product must belong to the current user
 * Request
   * Method: delete
   * URL: /:productId
@@ -661,7 +656,7 @@ Create and return a new review for a product specified by id.
 Delete an existing review.
 
 * Require Authentication: true
-* Require proper authorization: Review must belong to the current user
+* Require proper authorization: The review must belong to the current user
 * Request
   * Method: delete
   * URL: /home:productId/reviews/:reviewId
@@ -692,7 +687,7 @@ Delete an existing review.
     ```
 ### Add a product to the cart based on the product's id
 
-add to cart from a product specified by id.
+add to the cart from a product specified by id.
 
 * Require Authentication: false
 * Request
@@ -730,15 +725,15 @@ add to cart from a product specified by id.
 
     ```json
     {
-      "message": "Validation error" ,
+      "message": "Validation error",
       "errors": {
         "quantity": "Quantity cannot be empty"
       }
     }
     ```
-### Delete from cart
+### Delete from the cart
 
-Delete an existing product.
+Delete an existing product from cart
 
 * Require Authentication: false
 * Request
