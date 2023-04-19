@@ -1,1 +1,1 @@
-<img width="849" alt="SNOWSHOP database schema" src="https://user-images.githubusercontent.com/103905774/232940196-1aef2f6f-56d0-47e3-8b6f-3cbdabd83356.png">
+<img width="909" alt="Screen Shot 2023-04-19 at 6 03 28 PM" src="https://user-images.githubusercontent.com/103905774/233209928-c5cd30e5-ec13-47f2-a994-234986722252.png">
