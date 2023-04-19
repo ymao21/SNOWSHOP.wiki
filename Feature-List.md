@@ -1,4 +1,3 @@
-# SlackClone Feature List
 
 ## Products
 * All users can browse available products
