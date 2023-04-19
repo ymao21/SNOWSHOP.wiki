@@ -7,7 +7,20 @@ Products
 * PUT /home/:productId
 * DELETE /home/:productId
 
+Reviews/comments
+* GET /home/:productId/reviews
+* POST /home/:productId/reviews
+* PUT /home/:productId/reviews/:reviewId
+* DELETE /reviews/:reviewId
 
+Cart
+* GET /cart
+* POST /cart
+* PUT /cart/:productId
+* DELETE /cart/:productId
+
+Images
+* same as reviews/comments since it will be displayed on the same page
 
 ### API Routes Details
 
@@ -437,7 +450,7 @@ Updates and returns an existing product.
       "color": "pink",
       "category": "women",
       "description": "Twin shape is perfectly symmetrical for a balanced ride so you can spin and stomp with outstanding stability whether you're riding regular or switch",
-      "previewImageUrl": "image url",
+      "previewImageUrl": "image URL",
       "userId": 1,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
@@ -511,3 +524,122 @@ Deletes an existing product.
     {
       "message": "product couldn't be found"
     }
+    ```
+
+## REVIEWS
+
+### Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: get
+  * URL: /home/:productId/reviews
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "productId": 1,
+          "body": "This was an awesome product!",
+          "rating": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "product": {
+            "id": 1,
+            "rating": 4.5,
+            "name": "Women's Burton Yeasayer Flat Top Snowboard",
+            "price": 499.95,
+             "type": "snowboard",
+            "color": "pink",
+            "category": "women",
+            "description": "Twin shape is perfectly symmetrical for a balanced ride so you can spin and stomp with outstanding stability whether you're riding regular or switch",
+          },
+          "ReviewImages": [
+            {
+              "id": 1,
+              "URL": "image URL"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+### Create a Review for a product based on the product's id
+
+Create and return a new review for a product specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: create
+  * URL: /home/:productId/reviews/:reviewId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "review": "This was an awesome product!",
+      "rating": 5,
+    }
+    ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "review": "This was an awesome product!",
+      "rating": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "review": "Review text is required",
+        "rating": "rating must be an integer from 1 to 5",
+      }
+    }
+   ```
+
+* Error response: Couldn't find a product with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "product couldn't be found"
+    }
+    ```
