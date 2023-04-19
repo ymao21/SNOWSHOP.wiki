@@ -2,29 +2,29 @@
 
 **Products**
 
-* GET /home 
-* GET /home/:productId 
-* POST /home 
-* PUT /home/:productId 
-* DELETE /home/:productId 
+* GET /api/home 
+* GET /api/home/:productId 
+* POST /api/home 
+* PUT /api/home/:productId 
+* DELETE /api/home/:productId 
 
 **Reviews/comments**
 
-* GET /home/:productId/reviews
-* POST /home/:productId/reviews
-* PUT /home/:productId/reviews/:reviewId
-* DELETE /reviews/:reviewId
+* GET /api/home/:productId/reviews
+* POST /api/home/:productId/reviews
+* PUT /api/home/:productId/reviews/:reviewId
+* DELETE /api/reviews/:reviewId
 
 **Cart**
 
-* GET /cart
-* POST /cart
-* PUT /cart/:productId
-* DELETE /cart/:productId
+* GET /api/cart
+* POST /api/cart
+* PUT /api/cart/:productId
+* DELETE /api/cart/:productId
 
 **Search/Querying products**
 
-* GET /home?type=type/color=color/category=category
+* GET /api/home?type=type/color=color/category=category
 
 Images
 * Same as reviews/comments since they will be displayed on the same page
@@ -71,7 +71,7 @@ Returns the information about the current user that is logged in.
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /:userId
+  * URL: /api/session
   * Body: none
 
 * Successful Response when there is a logged-in user
@@ -113,7 +113,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: post
-  * URL: /:userId
+  * URL: /api/login
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -177,7 +177,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: post
-  * URL: /:userId
+  * URL: /api/login
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -245,7 +245,7 @@ user's information.
 * Require Authentication: false
 * Request
   * Method: post
-  * URL: /users
+  * URL: /api/signup
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -334,12 +334,12 @@ Returns all the products owned (created) by the current user.
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /home
+  * URL: /api/home
   * Body: none
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /home
+  * URL: /api/home
   * Body: none
 
 * Successful Response
@@ -373,7 +373,7 @@ Returns the details of a product specified by its id.
 * Require Authentication: false
 * Request
   * Method: get
-  * URL: /home/:productId
+  * URL: /api/home/:productId
   * Body: none
 
 * Error response: Couldn't find a product with the specified id
@@ -394,7 +394,7 @@ Creates and returns a new product.
 * Require Authentication: true
 * Request
   * Method: post
-  * URL: /home
+  * URL: /api/home
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -444,7 +444,7 @@ Updates and returns an existing product.
 * Require proper authorization: the product must belong to the current user
 * Request
   * Method: put
-  * URL: /home/:productId
+  * URL: /api/home/:productId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -506,7 +506,7 @@ Deletes an existing product.
 * Require proper authorization: the product must belong to the current user
 * Request
   * Method: delete
-  * URL: /:productId
+  * URL: /api/:productId
   * Body: none
 
 * Successful Response
@@ -542,7 +542,7 @@ Returns all the reviews written by the current user.
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /home/:productId/reviews
+  * URL: /api/home/:productId/reviews
   * Body: none
 
 * Successful Response
@@ -594,7 +594,7 @@ Create and return a new review for a product specified by id.
 * Require Authentication: true
 * Request
   * Method: create
-  * URL: /home/:productId/reviews/:reviewId
+  * URL: /api/home/:productId/reviews/:reviewId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -659,7 +659,7 @@ Delete an existing review.
 * Require proper authorization: The review must belong to the current user
 * Request
   * Method: delete
-  * URL: /home:productId/reviews/:reviewId
+  * URL: /api/home:productId/reviews/:reviewId
   * Body: none
 
 * Successful Response
@@ -692,7 +692,7 @@ add to the cart from a product specified by id.
 * Require Authentication: false
 * Request
   * Method: post
-  * URL: /cart
+  * URL: /api/cart
   * Body:
 
     ```json
@@ -738,7 +738,7 @@ Delete an existing product from cart
 * Require Authentication: false
 * Request
   * Method: Delete
-  * URL: /cart/:productId
+  * URL: /api/cart/:productId
   * Body: none
 
 * Successful Response
