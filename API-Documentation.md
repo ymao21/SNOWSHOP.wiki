@@ -5,15 +5,15 @@
 **Products**
 
 **As a user, I can view the products available**
-* GET /home 
+GET /home 
 **As a user, I can view each available product**
-* GET /home/:productId 
+GET /home/:productId 
 **As a logged-in user, I can add new posting for my product**
-* POST /home 
+POST /home 
 **As a logged-in user, I can edit my posting for my product**
-* PUT /home/:productId 
+PUT /home/:productId 
 **As a logged-in user, I can delete my posting for my product**
-* DELETE /home/:productId 
+DELETE /home/:productId 
 
 **Reviews/comments**
 
