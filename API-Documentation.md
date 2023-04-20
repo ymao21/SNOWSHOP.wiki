@@ -1,5 +1,47 @@
 ### API Routes Summary
 
+**FRONTEND**
+
+**Products**
+
+**As a user, I can view the products available**
+* GET /home 
+**As a user, I can view each available product**
+* GET /home/:productId 
+**As a logged-in user, I can add new posting for my product**
+* POST /home 
+**As a logged-in user, I can edit my posting for my product**
+* PUT /home/:productId 
+**As a logged-in user, I can delete my posting for my product**
+* DELETE /home/:productId 
+
+**Reviews/comments**
+
+**As a user, I can view reviews**
+* GET /home/:productId/reviews
+**As a logged-in user, I can add reviews/comments**
+* POST /home/:productId/reviews
+**As a logged-in user, I can edit my reviews/comments**
+* PUT /home/:productId/reviews/:reviewId
+**As a logged-in user, I can delete my reviews/comments**
+* DELETE /reviews/:reviewId
+
+**Cart**
+
+**As a user, I can view my cart**
+* GET /cart
+**As a user, I can add products to my cart**
+* POST /cart
+**As a user, I can edit the number of products in my cart**
+* PUT /cart/:productId
+**As a user, I can delete products from my cart**
+* DELETE /cart/:productId
+
+**Search/Querying products**
+**As a user, I can filter to see products**
+* GET /home?type=type/color=color/category=category
+
+**BACKEND**
 **Products**
 
 * GET /api/home 
