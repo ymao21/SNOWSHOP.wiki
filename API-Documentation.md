@@ -42,6 +42,8 @@
 (URL: GET /home?type=type/color=color/category=category)
 
 **BACKEND**
+
+
 **Products**
 
 * GET /api/home 
