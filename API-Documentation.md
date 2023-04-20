@@ -4,15 +4,15 @@
 
 **Products**
 
-As a user, I can view the products available**
+* As a user, I can view the products available**
 URL: GET /home 
-As a user, I can view each available product**
+* As a user, I can view each available product**
 URL: GET /home/:productId 
-As a logged-in user, I can add new postings for my product**
+* As a logged-in user, I can add new postings for my product**
 URL: POST /home 
-As a logged-in user, I can edit my posting for my product**
+* As a logged-in user, I can edit my posting for my product**
 URL: PUT /home/:productId 
-As a logged-in user, I can delete my posting for my product**
+* As a logged-in user, I can delete my posting for my product**
 URL: DELETE /home/:productId 
 
 **Reviews/comments**
