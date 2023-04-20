@@ -17,29 +17,29 @@
 
 **Reviews/comments**
 
-**As a user, I can view reviews**
-URL: GET /home/:productId/reviews
-**As a logged-in user, I can add reviews/comments**
-URL: POST /home/:productId/reviews
-**As a logged-in user, I can edit my reviews/comments**
-URL: PUT /home/:productId/reviews/:reviewId
-**As a logged-in user, I can delete my reviews/comments**
-URL: DELETE /reviews/:reviewId
+* As a user, I can view reviews
+(URL: GET /home/:productId/reviews)
+* As a logged-in user, I can add reviews/comments
+(URL: POST /home/:productId/reviews)
+* As a logged-in user, I can edit my reviews/comments
+(URL: PUT /home/:productId/reviews/:reviewId)
+* As a logged-in user, I can delete my reviews/comments
+(URL: DELETE /reviews/:reviewId)
 
 **Cart**
 
-**As a user, I can view my cart**
-URL: GET /cart
-**As a user, I can add products to my cart**
-URL: POST /cart
-**As a user, I can edit the number of products in my cart**
-URL: PUT /cart/:productId
-**As a user, I can delete products from my cart**
-URL: DELETE /cart/:productId
+* As a user, I can view my cart
+(URL: GET /cart)
+* As a user, I can add products to my cart
+(URL: POST /cart)
+* As a user, I can edit the number of products in my cart
+(URL: PUT /cart/:productId)
+* As a user, I can delete products from my cart
+(URL: DELETE /cart/:productId)
 
 **Search/Querying products**
-**As a user, I can filter to see products**
-URL: GET /home?type=type/color=color/category=category
+* As a user, I can filter to see products
+(URL: GET /home?type=type/color=color/category=category)
 
 **BACKEND**
 **Products**
