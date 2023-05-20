@@ -1,6 +1,6 @@
 
 ## Products
-* All users can browse available products
+* All users can browse available products. 
 * Logged-in users can create/add new products
 * Logged-in users Users can update their own products
 * Logged-in users Users can delete their own products
