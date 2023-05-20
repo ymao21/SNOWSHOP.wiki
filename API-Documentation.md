@@ -4,7 +4,7 @@
 
 **Products**
 
-* As a user, I can view the products available
+* As a user, I can view the products available.   
 (URL: GET /home) 
 * As a user, I can view each available product
 (URL: GET /home/:productId) 
