@@ -289,7 +289,7 @@ user's information.
 * Require Authentication: false
 * Request
   * Method: post
-  * URL: /api/signup
+  * URL: /api/users
   * Headers:
     * Content-Type: application/json
   * Body:
