@@ -5,24 +5,24 @@
 **Products**
 
 * As a user, I can view the products available.   
-(URL: GET /home) 
+(URL: GET /products) 
 * As a user, I can view each available product
-(URL: GET /home/:productId) 
+(URL: GET /products/:productId) 
 * As a logged-in user, I can add new postings for my product
-(URL: POST /home) 
+(URL: POST /products) 
 * As a logged-in user, I can edit my posting for my product
-(URL: PUT /home/:productId) 
+(URL: PUT /products/:productId) 
 * As a logged-in user, I can delete my posting for my product
-(URL: DELETE /home/:productId) 
+(URL: DELETE /products/:productId) 
 
 **Reviews/comments**
 
 * As a user, I can view reviews
-(URL: GET /home/:productId/reviews)
+(URL: GET /product/:productId/reviews)
 * As a logged-in user, I can add reviews/comments
-(URL: POST /home/:productId/reviews)
+(URL: POST /product/:productId/reviews)
 * As a logged-in user, I can edit my reviews/comments
-(URL: PUT /home/:productId/reviews/:reviewId)
+(URL: PUT /product/:productId/reviews/:reviewId)
 * As a logged-in user, I can delete my reviews/comments
 (URL: DELETE /reviews/:reviewId)
 
@@ -39,24 +39,24 @@
 
 **Search/Querying products**
 * As a user, I can filter to see products
-(URL: GET /home?type=type/color=color/category=category)
+(URL: GET /product?type=type/color=color/category=category)
 
 **BACKEND**
 
 
 **Products**
 
-* GET /api/home 
-* GET /api/home/:productId 
-* POST /api/home 
-* PUT /api/home/:productId 
-* DELETE /api/home/:productId 
+* GET /api/product
+* GET /api/product/:productId 
+* POST /api/product 
+* PUT /api/product/:productId 
+* DELETE /api/product/:productId 
 
 **Reviews/comments**
 
-* GET /api/home/:productId/reviews
-* POST /api/home/:productId/reviews
-* PUT /api/home/:productId/reviews/:reviewId
+* GET /api/product/:productId/reviews
+* POST /api/product/:productId/reviews
+* PUT /api/product/:productId/reviews/:reviewId
 * DELETE /api/reviews/:reviewId
 
 **Cart**
@@ -68,7 +68,7 @@
 
 **Search/Querying products**
 
-* GET /api/home?type=type/color=color/category=category
+* GET /api/product?type=type/color=color/category=category
 
 Images
 * Same as reviews/comments since they will be displayed on the same page
@@ -378,12 +378,12 @@ Returns all the products owned (created) by the current user.
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /api/home
+  * URL: /api/products
   * Body: none
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /api/home
+  * URL: /api/products
   * Body: none
 
 * Successful Response
@@ -417,7 +417,7 @@ Returns the details of a product specified by its id.
 * Require Authentication: false
 * Request
   * Method: get
-  * URL: /api/home/:productId
+  * URL: /api/products/:productId
   * Body: none
 
 * Error response: Couldn't find a product with the specified id
@@ -438,7 +438,7 @@ Creates and returns a new product.
 * Require Authentication: true
 * Request
   * Method: post
-  * URL: /api/home
+  * URL: /api/product
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -488,7 +488,7 @@ Updates and returns an existing product.
 * Require proper authorization: the product must belong to the current user
 * Request
   * Method: put
-  * URL: /api/home/:productId
+  * URL: /api/product/:productId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -586,7 +586,7 @@ Returns all the reviews written by the current user.
 * Require Authentication: true
 * Request
   * Method: get
-  * URL: /api/home/:productId/reviews
+  * URL: /api/product/:productId/reviews
   * Body: none
 
 * Successful Response
@@ -638,7 +638,7 @@ Create and return a new review for a product specified by id.
 * Require Authentication: true
 * Request
   * Method: create
-  * URL: /api/home/:productId/reviews/:reviewId
+  * URL: /api/product/:productId/reviews/:reviewId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -703,7 +703,7 @@ Delete an existing review.
 * Require proper authorization: The review must belong to the current user
 * Request
   * Method: delete
-  * URL: /api/home:productId/reviews/:reviewId
+  * URL: /api/product:productId/reviews/:reviewId
   * Body: none
 
 * Successful Response
